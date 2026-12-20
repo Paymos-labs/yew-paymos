@@ -1,0 +1,38 @@
+[package]
+name = "yew-paymos"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Browser-safe Yew 0.21+ WebAssembly components, Hosted Checkout URL validation, fixed-decimal amounts, RFC 9457 ProblemDetails, and optional server-side HMAC-SHA256 signing and webhook verification for Paymos."
+homepage = "https://paymos.io/docs/overview"
+documentation = "https://paymos.io/docs/overview"
+repository = "https://github.com/Paymos-labs/yew-paymos"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+authors = ["Alex Volkov <alex@paymos.io>", "Paymos Labs <support@paymos.io>"]
+keywords = ["yew", "wasm", "paymos", "payments", "checkout"]
+categories = ["wasm", "web-programming", "api-bindings"]
+
+[features]
+# Browser/WASM-safe default: ZERO Paymos API secret signing or webhook verification code
+# is compiled into client WebAssembly bundles unless `ssr-verify` is explicitly enabled.
+default = []
+# Enable Yew client-side rendering in browsers.
+csr = ["yew/csr"]
+# Enable Yew server-side rendering (SSR).
+ssr = ["yew/ssr"]
+# Enable Yew client-side hydration.
+hydration = ["yew/hydration"]
+# Server-side ONLY: canonical Paymos HMAC-SHA256 request signing and fail-closed
+# X-Webhook-Signature verification (pure Rust stdlib, zero C/OpenSSL dependencies).
+ssr-verify = []
+
+[dependencies]
+yew = { version = "0.21", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+yew = { version = "0.21", default-features = false, features = ["ssr"] }
+futures = "0.3"
+tokio = { version = "1", features = ["rt", "macros"] }

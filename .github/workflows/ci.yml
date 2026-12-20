@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test-and-lint:
+    name: Test, Clippy, Docs & WASM32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run tests (all features)
+        run: cargo test --all-features
+      - name: Run tests (no default features / browser-safe)
+        run: cargo test --no-default-features
+      - name: Run clippy (all features)
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Run clippy (no default features / browser-safe)
+        run: cargo clippy --all-targets --no-default-features -- -D warnings
+      - name: Check wasm32-unknown-unknown (browser-safe default)
+        run: cargo check --target wasm32-unknown-unknown
+      - name: Check wasm32-unknown-unknown (with csr)
+        run: cargo check --target wasm32-unknown-unknown --features csr
+      - name: Check wasm32-unknown-unknown (with hydration)
+        run: cargo check --target wasm32-unknown-unknown --features hydration
+      - name: Check docs
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps --all-features
