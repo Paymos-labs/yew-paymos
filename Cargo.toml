@@ -1,6 +1,6 @@
 [package]
 name = "yew-paymos"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 rust-version = "1.80"
 description = "Browser-safe Yew 0.21+ WebAssembly components, Hosted Checkout URL validation, fixed-decimal amounts, RFC 9457 ProblemDetails, and optional server-side HMAC-SHA256 signing and webhook verification for Paymos."

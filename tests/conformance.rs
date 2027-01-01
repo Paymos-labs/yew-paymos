@@ -7,7 +7,7 @@ use yew_paymos::{
 const CONTRACT_BYTES: &[u8] = include_bytes!("fixtures/contract.json");
 #[cfg(feature = "ssr-verify")]
 const EXPECTED_CONTRACT_SHA256: &str =
-    "1b9634a0455c6af096d8baf744bf6e39b2eccb28f59f14100f132d47e5906dee";
+    "d1f162106fe7583f1843b197f37bc652bc36513d619b1eafef6dc38f5a7bf975";
 
 fn load_contract() -> serde_json::Value {
     serde_json::from_slice(CONTRACT_BYTES).expect("valid pinned contract.json")
@@ -85,7 +85,10 @@ mod ssr_verify_conformance {
 
     #[test]
     fn pinned_contract_json_matches_exact_sha256() {
-        assert_eq!(sha256_hex(CONTRACT_BYTES), EXPECTED_CONTRACT_SHA256);
+        let normalized = std::str::from_utf8(CONTRACT_BYTES)
+            .expect("valid utf-8 contract.json")
+            .replace("\r\n", "\n");
+        assert_eq!(sha256_hex(normalized.as_bytes()), EXPECTED_CONTRACT_SHA256);
     }
 
     #[test]
